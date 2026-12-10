@@ -86,7 +86,7 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   clearMessages();
 
-  const fullName = document.getElementById("fullName").value.trim() || "Водитель Тулпар";
+  const fullName = document.getElementById("fullName").value.trim() || "Водитель Tulpar";
   const email = document.getElementById("emailInput").value.trim().toLowerCase();
   const phone = document.getElementById("phoneInput").value.trim();
   const iin = document.getElementById("iinInput").value.trim();
