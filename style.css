@@ -536,3 +536,326 @@ select:focus {
     width: 100%;
   }
 }
+/* Новогоднее оформление */
+#snowCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ny-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(16, 185, 129, 0.2));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  color: #bae6fd;
+}
+
+.auth-card,
+.car-card {
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(186, 230, 253, 0.12);
+}
+/* Переключатель языков */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lang-btn:hover {
+  color: #f8fafc;
+}
+
+.lang-btn.active {
+  background: #10b981;
+  color: #052e16;
+}
+.topbar {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+/* Банковская карта */
+.card-payment-box {
+  margin-top: 20px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.card-visual {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #065f46 100%);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  color: #f8fafc;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.card-visual-top,
+.card-visual-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #a7f3d0;
+}
+
+.card-visual-num {
+  font-family: monospace;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  margin: 18px 0;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.saved-card-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+/* Банковская карта */
+.card-payment-box {
+  margin-top: 20px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.card-visual {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #065f46 100%);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  color: #f8fafc;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.card-visual-top,
+.card-visual-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #a7f3d0;
+}
+
+.card-visual-num {
+  font-family: monospace;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  margin: 18px 0;
+}
+
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.saved-card-pill {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.topbar-right {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang-btn {
+  padding: 4px 6px;
+}
+/* Диспетчерская */
+.dispatch-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.dispatch-table-wrap {
+  overflow-x: auto;
+}
+
+.dispatch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.dispatch-table th,
+.dispatch-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.dispatch-table th {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.badge-active {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+
+.badge-done {
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+/* Баннер промокода */
+.promo-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.16));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.promo-banner.hidden {
+  display: none;
+}
+
+.promo-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.promo-badge {
+  background: #10b981;
+  color: #022c22;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.promo-sub {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.promo-sub code {
+  background: rgba(15, 23, 42, 0.7);
+  color: #34d399;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+/* Баннер промокода */
+.promo-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(59, 130, 246, 0.16));
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.promo-banner.hidden {
+  display: none;
+}
+
+.promo-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.promo-badge {
+  background: #10b981;
+  color: #022c22;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.promo-sub {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+
+.promo-sub code {
+  background: rgba(15, 23, 42, 0.7);
+  color: #34d399;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 700;
+}
