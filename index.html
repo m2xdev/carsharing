@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DriveFlow — Каршеринг</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>DriveFlow</span>
+    </div>
+    <div id="userHeader" class="user-header hidden">
+      <span id="headerUserName"></span>
+      <span id="headerLicenseBadge" class="license-pill"></span>
+      <button id="logoutBtn" class="btn-ghost">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ЭКРАН АВТОРИЗАЦИИ / РЕГИСТРАЦИИ -->
+    <section id="authSection" class="auth-card">
+      <div class="auth-tabs">
+        <button class="tab-btn active" data-tab="login">Вход</button>
+        <button class="tab-btn" data-tab="register">Регистрация</button>
+      </div>
+
+      <div class="method-switch">
+        <button type="button" class="method-btn active" data-method="email">Email</button>
+        <button type="button" class="method-btn" data-method="phone">Телефон</button>
+        <button type="button" class="method-btn" data-method="iin">ИИН</button>
+      </div>
+
+      <form id="authForm" novalidate>
+        <div id="nameGroup" class="form-group hidden">
+          <label for="fullName">Имя и фамилия</label>
+          <input type="text" id="fullName" placeholder="Например, Арман Нурланов" />
+        </div>
+
+        <div id="emailGroup" class="form-group">
+          <label for="emailInput">Электронная почта</label>
+          <input type="email" id="emailInput" placeholder="user@example.com" />
+        </div>
+
+        <div id="phoneGroup" class="form-group hidden">
+          <label for="phoneInput">Номер телефона</label>
+          <div class="phone-row">
+            <input type="tel" id="phoneInput" placeholder="+7 (700) 000-00-00" />
+            <button type="button" id="sendSmsBtn" class="btn-secondary">Код</button>
+          </div>
+          <div id="smsCodeGroup" class="sms-box hidden">
+            <input type="text" id="smsCodeInput" maxlength="4" placeholder="Введите 4-значный код (тест: 1234)" />
+          </div>
+        </div>
+
+        <div id="iinGroup" class="form-group hidden">
+          <label for="iinInput">ИИН (12 цифр)</label>
+          <input type="text" id="iinInput" maxlength="12" inputmode="numeric" placeholder="050101500001" />
+        </div>
+
+        <div id="passwordGroup" class="form-group">
+          <label for="passwordInput">Пароль</label>
+          <input type="password" id="passwordInput" placeholder="Минимум 6 символов" />
+        </div>
+
+        <p id="formError" class="error-text"></p>
+        <p id="formSuccess" class="success-text"></p>
+
+        <button type="submit" id="submitBtn" class="btn-primary">Войти</button>
+      </form>
+
+      <div class="divider"><span>или войти через</span></div>
+
+      <div class="oauth-grid">
+        <button type="button" id="googleAuthBtn" class="btn-oauth">
+          <span class="oauth-icon">G</span> Google
+        </button>
+        <button type="button" id="appleAuthBtn" class="btn-oauth">
+          <span class="oauth-icon"></span> Apple ID
+        </button>
+      </div>
+    </section>
+
+    <!-- ЛИЧНЫЙ КАБИНЕТ КАРШЕРИНГА -->
+    <section id="dashboardSection" class="hidden">
+      <!-- Активная поездка -->
+      <div id="activeTripBanner" class="trip-banner hidden">
+        <div>
+          <span class="badge-live">АКТИВНАЯ ПОЕЗДКА</span>
+          <h3 id="tripCarTitle">Hyundai Elantra</h3>
+          <p id="tripCarMeta" class="muted"></p>
+        </div>
+        <div class="trip-metrics">
+          <div>
+            <span class="metric-label">Время в пути</span>
+            <strong id="tripTimer" class="metric-val">00:00</strong>
+          </div>
+          <div>
+            <span class="metric-label">Текущая сумма</span>
+            <strong id="tripCost" class="metric-val">0 ₸</strong>
+          </div>
+        </div>
+        <div class="trip-actions">
+          <select id="paymentMethodSelect">
+            <option value="card">Банковская карта</option>
+            <option value="apple_pay">Apple Pay</option>
+            <option value="google_pay">Google Pay</option>
+          </select>
+          <button id="finishTripBtn" class="btn-danger">Завершить и оплатить</button>
+        </div>
+      </div>
+
+      <!-- Навигация кабинета -->
+      <div class="dash-nav">
+        <button class="nav-tab active" data-view="carsView">Автопарк</button>
+        <button class="nav-tab" data-view="bookingsView">Мои поездки и чеки</button>
+        <button class="nav-tab" data-view="profileView">Профиль и ВУ</button>
+      </div>
+
+      <!-- Вкладка: Автопарк -->
+      <div id="carsView" class="dash-view">
+        <div class="filter-bar">
+          <button class="filter-btn active" data-class="ALL">Все классы</button>
+          <button class="filter-btn" data-class="Economy">Economy</button>
+          <button class="filter-btn" data-class="Comfort">Comfort</button>
+          <button class="filter-btn" data-class="Business">Business</button>
+          <button class="filter-btn" data-class="SUV">SUV</button>
+        </div>
+        <div id="carsGrid" class="cars-grid"></div>
+      </div>
+
+      <!-- Вкладка: История бронирований -->
+      <div id="bookingsView" class="dash-view hidden">
+        <div class="panel">
+          <h3>История поездок и платежей</h3>
+          <div id="bookingsList" class="bookings-list"></div>
+        </div>
+      </div>
+
+      <!-- Вкладка: Профиль и ВУ -->
+      <div id="profileView" class="dash-view hidden">
+        <div class="panel" style="max-width: 500px;">
+          <h3>Данные водителя</h3>
+          <p id="profileSummary" class="muted" style="margin: 8px 0 18px;"></p>
+          <form id="licenseForm">
+            <div class="form-group">
+              <label for="licenseInput">Номер водительского удостоверения (ВУ)</label>
+              <input type="text" id="licenseInput" placeholder="Например, KZ98765432" />
+            </div>
+            <button type="submit" class="btn-primary">Сохранить и подтвердить ВУ</button>
+            <p id="licenseMsg" class="success-text" style="margin-top: 10px;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
