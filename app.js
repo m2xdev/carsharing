@@ -86,7 +86,7 @@ document.getElementById("authForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   clearMessages();
 
-  const fullName = document.getElementById("fullName").value.trim() || "Водитель DriveFlow";
+  const fullName = document.getElementById("fullName").value.trim() || "Водитель Тулпар";
   const email = document.getElementById("emailInput").value.trim().toLowerCase();
   const phone = document.getElementById("phoneInput").value.trim();
   const iin = document.getElementById("iinInput").value.trim();
@@ -566,4 +566,4 @@ function clearMessages() {
 const savedUser = JSON.parse(localStorage.getItem("cs_current_user") || "null");
 if (savedUser && savedUser.user_id) {
   initDashboard(savedUser);
-}
+}   
