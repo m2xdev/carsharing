@@ -1141,13 +1141,15 @@ function translateDOM(lang) {
     }
   }
 
-  document.querySelectorAll("input[placeholder]").forEach((inp) => {
-    if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
-    const phMap = PLACEHOLDERS[lang] || PLACEHOLDERS.ru;
-    if (phMap[inp.dataset.origPh]) {
-      inp.placeholder = phMap[inp.dataset.origPh];
-    }
-  });
+  if (typeof PLACEHOLDERS !== "undefined") {
+    document.querySelectorAll("input[placeholder]").forEach((inp) => {
+      if (!inp.dataset.origPh) inp.dataset.origPh = inp.placeholder;
+      const phMap = PLACEHOLDERS[lang] || PLACEHOLDERS.ru;
+      if (phMap && phMap[inp.dataset.origPh]) {
+        inp.placeholder = phMap[inp.dataset.origPh];
+      }
+    });
+  }
 }
 
 function applyLanguage(lang) {
