@@ -706,7 +706,7 @@ if (savedUser && savedUser.user_id) {
     const cvv = cvvInput.value.replace(/\D/g, "");
     const exp = expInput.value;
 
-    if (digits.length !== 16 || if (digits.length !== 16) {
+    if (digits.length !== 16) {
       cardError.textContent = "Некорректный номер карты (проверьте 16 цифр).";
       return;
     }
