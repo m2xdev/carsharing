@@ -316,72 +316,86 @@ document.querySelectorAll(".nav-tab").forEach((tab) => {
     document.getElementById(tab.dataset.view).classList.remove("hidden");
   });
 });
-
-document.querySelectorAll(".filter-btn").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    selectedClass = btn.dataset.class;
-    await renderCars();
-  });
-});
-
-async function renderCars() {
-  let query = db.from("cars").select("*").order("car_id", { ascending: true });
-  if (selectedClass !== "ALL") {
-    query = query.eq("car_class", selectedClass);
-  }
-  const { data: cars, error } = await query;
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  const statusText = { available: "Доступен", rented: "В аренде", maintenance: "На ТО" };
-  const grid = document.getElementById("carsGrid");
-
-  grid.innerHTML = cars
-    .map((car) => {
-      const canBook = car.status === "available" && !activeTripData;
-      let btnLabel = "Забронировать";
-      if (car.status === "rented") btnLabel = "Занят";
-      if (car.status === "maintenance") btnLabel = "На обслуживании";
-      if (activeTripData && car.status === "available") btnLabel = "У вас уже есть аренда";
-
-      return `
-        <div class="car-card">
-          <div>
-            <div class="car-top">
-              <span class="car-class-badge">${car.car_class}</span>
-              <span class="status-tag status-${car.status}">● ${statusText[car.status]}</span>
-            </div>
-            <h4>${car.brand} ${car.model}</h4>
-            <p class="muted">Госномер: ${car.plate_number}</p>
-            <div class="fuel-bar">
-              <div class="fuel-fill" style="width: ${car.fuel_level}%"></div>
-            </div>
-            <p class="muted">Топливо: ${car.fuel_level}%</p>
-          </div>
-          <div>
-            <div class="car-price">${Number(car.price_per_min)} ₸ <span class="muted">/ мин</span></div>
-            <button class="btn-primary" ${canBook ? "" : "disabled"} onclick="startRent(${car.car_id})">
-              ${btnLabel}
-            </button>
-          </div>
-        </div>
-      `;
-    })
-    .join("");
-}
-
 window.startRent = async function (carId) {
   const user = JSON.parse(localStorage.getItem("cs_current_user"));
-  if (!user.is_verified || !user.driver_license) {
+  if (!user || !user.is_verified || !user.driver_license) {
     alert("Сначала подтвердите водительское удостоверение во вкладке «Профиль и ВУ».");
-    document.querySelector('[data-view="profileView"]').click();
+    document.querySelector('[data-view="profileView"]')?.click();
     return;
   }
 
+  const { error: carErr } = await db.from("cars").update({ status: "rented" }).eq("car_id", carId);
+  if (carErr) {
+    alert("Ошибка обновления авто: " + carErr.message);
+    return;
+  }
+
+  const { error: bookErr } = await db.from("bookings").insert({
+    user_id: user.user_id,
+    car_id: carId,
+    start_time: new Date().toISOString(),
+    status: "active"
+  });
+  if (bookErr) {
+    alert("Ошибка создания брони: " + bookErr.message);
+    return;
+  }
+
+  await syncActiveTrip(user.user_id);
+  await renderCars();
+
+  // Автоматически открываем вкладку «Мои поездки и чеки», где тикает таймер
+  const tripsTab = document.querySelector('[data-view="tripsView"]') || document.querySelectorAll(".nav-tab")[1];
+  if (tripsTab) tripsTab.click();
+};
+
+async function syncActiveTrip(userId) {
+  clearInterval(tripInterval);
+  const { data: trips, error } = await db
+    .from("bookings")
+    .select("*, cars(brand, model, plate_number, price_per_min, fuel_level)")
+    .eq("user_id", userId)
+    .eq("status", "active")
+    .order("booking_id", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error("Ошибка загрузки активной поездки:", error);
+    return;
+  }
+
+  const trip = trips && trips[0] ? trips[0] : null;
+  activeTripData = trip;
+  const banner = document.getElementById("activeTripBanner");
+  if (!banner) return;
+
+  if (!trip || !trip.cars) {
+    banner.classList.add("hidden");
+    return;
+  }
+
+  banner.classList.remove("hidden");
+  document.getElementById("tripCarTitle").textContent = `${trip.cars.brand} ${trip.cars.model}`;
+  document.getElementById("tripCarMeta").textContent =
+    `Госномер: ${trip.cars.plate_number} • Тариф: ${Number(trip.cars.price_per_min)} ₸/мин`;
+
+  const startMs = new Date(trip.start_time).getTime();
+
+  const updateTick = () => {
+    const elapsedSec = Math.max(0, Math.floor((Date.now() - startMs) / 1000));
+    const mins = Math.floor(elapsedSec / 60);
+    const secs = elapsedSec % 60;
+    document.getElementById("tripTimer").textContent =
+      `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+    const billedMinutes = Math.max(1, Math.ceil(elapsedSec / 60));
+    const currentCost = billedMinutes * Number(trip.cars.price_per_min);
+    document.getElementById("tripCost").textContent = `${currentCost} ₸`;
+  };
+
+  updateTick();
+  tripInterval = setInterval(updateTick, 1000);
+}
   const { error: carErr } = await db.from("cars").update({ status: "rented" }).eq("car_id", carId);
   if (carErr) {
     alert("Ошибка обновления авто: " + carErr.message);
