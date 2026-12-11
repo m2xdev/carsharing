@@ -7,8 +7,6 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  </head>
-<body>
   <canvas id="snowCanvas"></canvas>
 
   <header class="topbar">
@@ -18,11 +16,11 @@
       <span class="ny-badge">❄️ 2027</span>
     </div>
     <div class="topbar-right">
-        <div class="lang-switcher">
+      <div class="lang-switcher">
         <button type="button" class="lang-btn active" data-lang="ru">RU</button>
         <button type="button" class="lang-btn" data-lang="kk">KZ</button>
         <button type="button" class="lang-btn" data-lang="en">EN</button>
-      </div>   
+      </div>
       <button id="snowToggleBtn" class="btn-ghost" title="Включить/выключить снег">❄️</button>
       <div id="userHeader" class="user-header hidden">
         <span id="headerUserName"></span>
@@ -31,8 +29,6 @@
       </div>
     </div>
   </header>
-
-  <main class="container">
 
   <main class="container">
     <!-- ЭКРАН АВТОРИЗАЦИИ / РЕГИСТРАЦИИ -->
@@ -126,24 +122,26 @@
           <button id="finishTripBtn" class="btn-danger">Завершить и оплатить</button>
         </div>
       </div>
-<!-- Приветственный промокод для новых пользователей -->
-<div id="welcomePromoBanner" class="promo-banner hidden">
-  <div class="promo-banner-info">
-    <span class="promo-badge">-20%</span>
-    <div>
-      <strong>Бонус за регистрацию!</strong>
-      <div class="promo-sub">Промокод <code id="promoCodeText">TULPAR20</code> на первую поездку активирован</div>
-    </div>
-  </div>
-  <button type="button" id="copyPromoBtn" class="btn-ghost">Скопировать</button>
-</div>
+
+      <!-- Приветственный промокод для новых пользователей -->
+      <div id="welcomePromoBanner" class="promo-banner hidden">
+        <div class="promo-banner-info">
+          <span class="promo-badge">-20%</span>
+          <div>
+            <strong>Бонус за регистрацию!</strong>
+            <div class="promo-sub">Промокод <code id="promoCodeText">TULPAR20</code> на первую поездку активирован</div>
+          </div>
+        </div>
+        <button type="button" id="copyPromoBtn" class="btn-ghost">Скопировать</button>
+      </div>
+
       <!-- Навигация кабинета -->
-<div class="dash-nav">
-  <button class="nav-tab active" data-view="carsView">Автопарк</button>
-  <button class="nav-tab" data-view="bookingsView">Мои поездки и чеки</button>
-  <button class="nav-tab" data-view="profileView">Профиль и ВУ</button>
-  <button class="nav-tab" data-view="dispatchView">Диспетчерская</button>
-</div>
+      <div class="dash-nav">
+        <button class="nav-tab active" data-view="carsView">Автопарк</button>
+        <button class="nav-tab" data-view="bookingsView">Мои поездки и чеки</button>
+        <button class="nav-tab" data-view="profileView">Профиль и ВУ</button>
+        <button class="nav-tab" data-view="dispatchView">Диспетчерская</button>
+      </div>
 
       <!-- Вкладка: Автопарк -->
       <div id="carsView" class="dash-view">
@@ -178,38 +176,64 @@
             <button type="submit" class="btn-primary">Сохранить и подтвердить ВУ</button>
             <p id="licenseMsg" class="success-text" style="margin-top: 10px;"></p>
           </form>
+
           <!-- БАНКОВСКАЯ КАРТА -->
-<div class="card-payment-box">
-  <h3>Способ оплаты</h3>
-  <div id="savedCardDisplay" class="saved-card-pill hidden">
-    <span>💳 <strong id="savedCardMask">•••• 0000</strong> (<span id="savedCardBrand">CARD</span>)</span>
-    <button type="button" id="removeCardBtn" class="btn-ghost">Удалить</button>
-  </div>
+          <div class="card-payment-box">
+            <h3>Способ оплаты</h3>
+            <div id="savedCardDisplay" class="saved-card-pill hidden">
+              <span>💳 <strong id="savedCardMask">•••• 0000</strong> (<span id="savedCardBrand">CARD</span>)</span>
+              <button type="button" id="removeCardBtn" class="btn-ghost">Удалить</button>
+            </div>
 
-  <form id="cardForm" class="card-form">
-    <div class="card-visual">
-      <div class="card-visual-top">
-        <span id="cardBrandLabel">TULPAR PAY</span>
-        <span>💳</span>
-      </div>
-      <div id="cardPreviewNumber" class="card-visual-num">•••• •••• •••• ••••</div>
-      <div class="card-visual-bottom">
-        <span id="cardPreviewHolder">CARDHOLDER NAME</span>
-        <span id="cardPreviewExpiry">MM/YY</span>
-      </div>
-    </div>
+            <form id="cardForm" class="card-form">
+              <div class="card-visual">
+                <div class="card-visual-top">
+                  <span id="cardBrandLabel">TULPAR PAY</span>
+                  <span>💳</span>
+                </div>
+                <div id="cardPreviewNumber" class="card-visual-num">•••• •••• •••• ••••</div>
+                <div class="card-visual-bottom">
+                  <span id="cardPreviewHolder">CARDHOLDER NAME</span>
+                  <span id="cardPreviewExpiry">MM/YY</span>
+                </div>
+              </div>
 
-    <input type="text" id="cardNumberInput" maxlength="19" placeholder="Номер карты (16 цифр)" autocomplete="cc-number" required />
-    <div class="card-row">
-      <input type="text" id="cardExpiryInput" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" required />
-      <input type="password" id="cardCvvInput" maxlength="3" placeholder="CVV" autocomplete="cc-csc" required />
-    </div>
-    <input type="text" id="cardHolderInput" placeholder="Имя на карте (латиницей)" autocomplete="cc-name" required />
-    <p id="cardError" class="error-text"></p>
-    <p id="cardSuccess" class="success-text"></p>
-    <button type="submit" class="btn-primary">Привязать карту</button>
-  </form>
-</div>
+              <input type="text" id="cardNumberInput" maxlength="19" placeholder="Номер карты (16 цифр)" autocomplete="cc-number" required />
+              <div class="card-row">
+                <input type="text" id="cardExpiryInput" maxlength="5" placeholder="MM/YY" autocomplete="cc-exp" required />
+                <input type="password" id="cardCvvInput" maxlength="3" placeholder="CVV" autocomplete="cc-csc" required />
+              </div>
+              <input type="text" id="cardHolderInput" placeholder="Имя на карте (латиницей)" autocomplete="cc-name" required />
+              <p id="cardError" class="error-text"></p>
+              <p id="cardSuccess" class="success-text"></p>
+              <button type="submit" class="btn-primary">Привязать карту</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка: Диспетчерская -->
+      <div id="dispatchView" class="dash-view hidden">
+        <div class="panel">
+          <div class="dispatch-header">
+            <h3>Журнал аренды автопарка</h3>
+            <button type="button" id="refreshDispatchBtn" class="btn-secondary">Обновить</button>
+          </div>
+          <div class="dispatch-table-wrap">
+            <table class="dispatch-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Клиент</th>
+                  <th>Автомобиль</th>
+                  <th>Начало</th>
+                  <th>Статус</th>
+                  <th>Сумма</th>
+                </tr>
+              </thead>
+              <tbody id="dispatchTableBody"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
